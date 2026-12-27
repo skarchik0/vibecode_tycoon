@@ -8,16 +8,16 @@
     />
     <title>VibeCoding Tycoon</title>
 
-    <!-- Pixel fonts with full Cyrillic support (including ё, ъ, ы, щ) -->
+    <!-- Pixel font with full uniform Cyrillic support (including ё, ъ, ы, щ) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Yandex Games SDK entry point (uncomment when integrating platform SDK) -->
-    <!-- <script src="/sdk.js"></script> -->
+    <!-- Yandex Games SDK entry point (soft fallback to MockSDK locally when unavailable) -->
+    <script src="/sdk.js"></script>
   </head>
   <body>
     <div id="root"></div>

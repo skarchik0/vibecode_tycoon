@@ -1,16 +1,29 @@
 import { useEffect, useRef } from 'react';
-import { createScene } from './game/engine/scene';
-import { platform } from './game/platform/yandexSdk';
+import { GameController } from './game/gameController';
+import { EventModal } from './ui/EventModal';
+import { FloatingText } from './ui/FloatingText';
+import { HUD } from './ui/HUD';
+import { ShopDrawer } from './ui/ShopDrawer';
 
 export function App() {
-  const ref = useRef<HTMLDivElement>(null);
+  const canvasHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
-    const handle = createScene(ref.current);
-    void platform.init().then(() => platform.ready());
-    return () => handle.dispose();
+    const host = canvasHostRef.current;
+    if (!host) return;
+    const controller = new GameController(host);
+    return () => {
+      controller.dispose();
+    };
   }, []);
 
-  return <div ref={ref} style={{ position: 'fixed', inset: 0, width: '100%', height: '100%' }} />;
+  return (
+    <div className="game-root" onContextMenu={(e) => e.preventDefault()}>
+      <div ref={canvasHostRef} className="scene-host" />
+      <FloatingText />
+      <HUD />
+      <ShopDrawer />
+      <EventModal />
+    </div>
+  );
 }
